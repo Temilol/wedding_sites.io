@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toluwani & Temilola — Wedding Program</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../logo.png" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      overscroll-behavior-y: none;
+    }
+
+    :root {
+      --color-primary: #C68A65;
+      --color-secondary: #E9D6CF;
+      --color-text: #3B2F2F;
+      --color-bg: #F8F4F1;
+      --card-bg: #FFFFFF;
+      --shadow: rgba(0, 0, 0, 0.06);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Side Images */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      width: 200px;
+      height: 100vh;
+      background-image: url('../image.jpg');
+      background-size: cover;
+      background-position: 38% center;
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    body::before { left: 0; }
+    body::after  { right: 0; }
+
+    @media (max-width: 1400px) {
+      body::before, body::after { width: 100px; }
+    }
+    @media (max-width: 1200px) {
+      body::before, body::after { width: 80px; }
+    }
+    @media (max-width: 1100px) {
+      body::before, body::after { display: none; }
+    }
+
+    main {
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 25px;
+      background: var(--color-secondary);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      margin: 0;
+      font-size: 2.8rem;
+      color: var(--color-primary);
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: var(--color-text);
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: #9B6D54;
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      margin: 0 8px;
+    }
+
+    /* PDF viewer card */
+    .pdf-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px var(--shadow);
+      overflow: hidden;
+      border-top: 4px solid var(--color-primary);
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--color-secondary);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pdf-toolbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--color-primary);
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 22px;
+      background: var(--color-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background: #9B6D54;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* PDF.js canvas viewer */
+    .pdf-viewer {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      background: #e8e8e8;
+    }
+
+    .pdf-viewer {
+      overflow-x: auto;
+    }
+
+    .pdf-viewer canvas {
+      display: block;
+      height: auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      background: white;
+      border-radius: 4px;
+      /* width is set by JS based on zoom */
+      flex-shrink: 0;
+    }
+
+    .pdf-loading {
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--color-text);
+      font-size: 1rem;
+      opacity: 0.7;
+      width: 100%;
+    }
+
+    .pdf-error {
+      padding: 40px 20px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .pdf-error p {
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: var(--color-text);
+    }
+
+    .pdf-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--color-bg);
+      border-top: 1px solid rgba(0,0,0,0.06);
+      flex-wrap: wrap;
+    }
+
+    .pdf-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pdf-controls button {
+      padding: 7px 18px;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .pdf-controls button:disabled {
+      background: #ccc;
+      cursor: default;
+      transform: none;
+    }
+
+    .pdf-controls button:not(:disabled):hover {
+      background: #9B6D54;
+      transform: translateY(-1px);
+    }
+
+    .pdf-zoom-btn {
+      padding: 7px 14px !important;
+      font-size: 1.1rem !important;
+      line-height: 1;
+    }
+
+    .pdf-page-info,
+    .pdf-zoom-info {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      text-align: center;
+      min-width: 70px;
+    }
+
+    @media (max-width: 500px) {
+      .pdf-controls {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .pdf-viewer {
+        padding: 12px;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--color-secondary);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      color: var(--color-text);
+    }
+
+    footer a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Wedding Program</h1>
+    <p>Toluwani &amp; Temilola &mdash; May 30, 2026</p>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span>/</span><span>Wedding Program</span>
+      </nav>
+
+      <div class="pdf-card">
+        <div class="pdf-toolbar">
+          <span class="pdf-toolbar-title">Wedding Program</span>
+          <a class="download-btn" href="../wedding-program.pdf" download="ToluTemi-Wedding-Program.pdf">
+            &#8595; Download Program
+          </a>
+        </div>
+
+        <!-- PDF.js canvas renderer — works on all browsers and devices -->
+        <div id="pdf-viewer" class="pdf-viewer">
+          <div class="pdf-loading" id="pdf-loading">Loading program&hellip;</div>
+        </div>
+
+        <div class="pdf-controls" id="pdf-pagination" style="display:none;">
+          <!-- Page navigation -->
+          <div class="pdf-controls-group">
+            <button id="prev-page" disabled>&#8592; Prev</button>
+            <span class="pdf-page-info" id="page-info">Page 1 of 1</span>
+            <button id="next-page">Next &#8594;</button>
+          </div>
+          <!-- Zoom controls -->
+          <div class="pdf-controls-group">
+            <button class="pdf-zoom-btn" id="zoom-out" title="Zoom out">&#8722;</button>
+            <span class="pdf-zoom-info" id="zoom-info">100%</span>
+            <button class="pdf-zoom-btn" id="zoom-in" title="Zoom in">&#43;</button>
+            <button id="zoom-reset" title="Reset zoom">Reset</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PDF.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.mjs" type="module"></script>
+  <script type="module">
+    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.mjs';
+
+    const PDF_URL    = '../wedding-program.pdf';
+    const viewer     = document.getElementById('pdf-viewer');
+    const loading    = document.getElementById('pdf-loading');
+    const pagination = document.getElementById('pdf-pagination');
+    const pageInfo   = document.getElementById('page-info');
+    const zoomInfo   = document.getElementById('zoom-info');
+    const prevBtn    = document.getElementById('prev-page');
+    const nextBtn    = document.getElementById('next-page');
+    const zoomInBtn  = document.getElementById('zoom-in');
+    const zoomOutBtn = document.getElementById('zoom-out');
+    const zoomReset  = document.getElementById('zoom-reset');
+
+    const ZOOM_STEP = 0.25;
+    const ZOOM_MIN  = 0.5;
+    const ZOOM_MAX  = 3.0;
+
+    let pdfDoc    = null;
+    let pageNum   = 1;
+    let zoomLevel = 1.0;   // multiplier on top of fit-to-width scale
+    let rendering = false;
+
+    async function renderPage(num) {
+      rendering = true;
+      const page         = await pdfDoc.getPage(num);
+      const naturalVP    = page.getViewport({ scale: 1 });
+      const fitScale     = viewer.clientWidth / naturalVP.width;
+      const scale        = fitScale * zoomLevel;
+      const viewport     = page.getViewport({ scale });
+
+      let canvas = viewer.querySelector('canvas');
+      if (!canvas) {
+        canvas = document.createElement('canvas');
+        viewer.appendChild(canvas);
+      }
+      const ctx = canvas.getContext('2d');
+      canvas.width  = viewport.width;
+      canvas.height = viewport.height;
+      // Let canvas scroll horizontally when wider than viewer
+      canvas.style.width  = viewport.width + 'px';
+      canvas.style.height = viewport.height + 'px';
+
+      await page.render({ canvasContext: ctx, viewport }).promise;
+
+      pageInfo.textContent  = `Page ${num} of ${pdfDoc.numPages}`;
+      zoomInfo.textContent  = Math.round(zoomLevel * 100) + '%';
+      prevBtn.disabled      = num <= 1;
+      nextBtn.disabled      = num >= pdfDoc.numPages;
+      zoomOutBtn.disabled   = zoomLevel <= ZOOM_MIN;
+      zoomInBtn.disabled    = zoomLevel >= ZOOM_MAX;
+      rendering = false;
+    }
+
+    function changeZoom(delta) {
+      if (rendering || !pdfDoc) return;
+      zoomLevel = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN,
+        Math.round((zoomLevel + delta) * 100) / 100
+      ));
+      renderPage(pageNum);
+    }
+
+    try {
+      pdfDoc = await pdfjsLib.getDocument(PDF_URL).promise;
+      loading.remove();
+      pagination.style.display = 'flex';
+      await renderPage(pageNum);
+    } catch (err) {
+      loading.innerHTML = `
+        <div class="pdf-error">
+          <p>The program isn't available yet. Check back soon or download it directly.</p>
+          <a class="download-btn" href="../wedding-program.pdf" target="_blank" rel="noopener">
+            Open Wedding Program
+          </a>
+        </div>`;
+      console.error('PDF load error:', err);
+    }
+
+    prevBtn.addEventListener('click',   () => { if (pageNum > 1 && !rendering) renderPage(--pageNum); });
+    nextBtn.addEventListener('click',   () => { if (pageNum < pdfDoc?.numPages && !rendering) renderPage(++pageNum); });
+    zoomInBtn.addEventListener('click',  () => changeZoom(+ZOOM_STEP));
+    zoomOutBtn.addEventListener('click', () => changeZoom(-ZOOM_STEP));
+    zoomReset.addEventListener('click',  () => { zoomLevel = 1.0; renderPage(pageNum); });
+
+    // Pinch-to-zoom (mobile)
+    let pinchStartDist = null;
+    let pinchStartZoom = 1.0;
+
+    viewer.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        pinchStartZoom = zoomLevel;
+      }
+    }, { passive: true });
+
+    viewer.addEventListener('touchmove', (e) => {
+      if (e.touches.length !== 2 || pinchStartDist === null) return;
+      const dist  = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      const ratio = dist / pinchStartDist;
+      zoomLevel = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN,
+        Math.round(pinchStartZoom * ratio * 100) / 100
+      ));
+      zoomInfo.textContent  = Math.round(zoomLevel * 100) + '%';
+      zoomOutBtn.disabled   = zoomLevel <= ZOOM_MIN;
+      zoomInBtn.disabled    = zoomLevel >= ZOOM_MAX;
+    }, { passive: true });
+
+    viewer.addEventListener('touchend', (e) => {
+      if (pinchStartDist !== null && e.touches.length < 2) {
+        renderPage(pageNum);
+        pinchStartDist = null;
+      }
+    }, { passive: true });
+
+    // Ctrl/Cmd + scroll to zoom on desktop
+    viewer.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      changeZoom(e.deltaY < 0 ? +ZOOM_STEP : -ZOOM_STEP);
+    }, { passive: false });
+  </script>
+
+  <footer>
+    <p>With love, Toluwani &amp; Temilola &bull; <a href="../index.html">Back to Home</a></p>
+  </footer>
+
+</body>
+</html>
