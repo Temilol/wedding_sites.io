@@ -47,6 +47,131 @@
   <div id="content" class="loading">Loading seating chart...</div>
 </div>
 
+<!-- Vendor Guide Modal -->
+<button id="guideBtn" onclick="document.getElementById('guideModal').style.display='flex'" title="How to use this page" style="
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #C68A65;
+  color: white;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(198,138,101,0.45);
+  z-index: 9000;
+  transition: background 0.2s, transform 0.2s;
+  line-height: 1;
+" onmouseover="this.style.background='#b57753';this.style.transform='scale(1.08)'"
+   onmouseout="this.style.background='#C68A65';this.style.transform='scale(1)'">?</button>
+
+<div id="guideModal" style="
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+" onclick="if(event.target===this)this.style.display='none'">
+  <div style="
+    background: #fff;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    font-family: 'Inter', sans-serif;
+    color: #3B2F2F;
+  ">
+    <!-- Header -->
+    <div style="background: linear-gradient(135deg,#C68A65,#b57753); padding: 24px 28px; border-radius: 16px 16px 0 0; position: relative;">
+      <h2 style="margin:0; font-family:'Playfair Display',serif; font-size:1.5rem; color:white;">📋 How to Use This Page</h2>
+      <p style="margin:6px 0 0; color:rgba(255,255,255,0.85); font-size:0.9rem;">A quick guide for vendors — White Reception</p>
+      <button onclick="document.getElementById('guideModal').style.display='none'" style="
+        position: absolute; top: 16px; right: 20px;
+        background: rgba(255,255,255,0.2); border: none; color: white;
+        width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem;
+        cursor: pointer; line-height: 1;
+      ">✕</button>
+    </div>
+
+    <!-- Body -->
+    <div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 20px;">
+
+      <!-- Step 1 -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="background:#E9D6CF; color:#C68A65; border-radius:50%; width:36px; height:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem;">1</div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:1rem; color:#C68A65;">What you're looking at</h3>
+          <p style="margin:0; font-size:0.9rem; line-height:1.6; color:#555;">This is the seating chart for the <strong>White Reception</strong>. Each circle or shape represents a table. The names listed inside each table are the guests assigned to sit there.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="background:#E9D6CF; color:#C68A65; border-radius:50%; width:36px; height:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem;">2</div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:1rem; color:#C68A65;">Moving around the chart</h3>
+          <p style="margin:0; font-size:0.9rem; line-height:1.6; color:#555;">
+            <strong>On a phone/tablet:</strong> Use one finger to scroll, and pinch with two fingers to zoom in or out.<br>
+            <strong>On a computer:</strong> Scroll with your mouse wheel to zoom. Click and drag to move around.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="background:#E9D6CF; color:#C68A65; border-radius:50%; width:36px; height:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem;">3</div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:1rem; color:#C68A65;">Clicking on a table</h3>
+          <p style="margin:0; font-size:0.9rem; line-height:1.6; color:#555;">Tap or click any table to see a full list of the guests sitting there, along with any special notes for that table.</p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="background:#E9D6CF; color:#C68A65; border-radius:50%; width:36px; height:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem;">4</div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:1rem; color:#C68A65;">Downloading a copy</h3>
+          <p style="margin:0; font-size:0.9rem; line-height:1.6; color:#555;">
+            Click the <strong>📥 Export</strong> button at the top to save a copy of the chart.<br>
+            • <strong>PNG</strong> — a picture file, great for printing or sharing<br>
+            • <strong>PDF</strong> — best for printing a high-quality version<br>
+            • <strong>SVG</strong> — a scalable version for design tools
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="background:#E9D6CF; color:#C68A65; border-radius:50%; width:36px; height:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem;">5</div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:1rem; color:#C68A65;">Always up to date</h3>
+          <p style="margin:0; font-size:0.9rem; line-height:1.6; color:#555;">This page updates in real time. If the couple makes any changes to the seating, just refresh the page and you'll see the latest version instantly.</p>
+        </div>
+      </div>
+
+      <!-- Note -->
+      <div style="background:#F8F4F1; border-left: 3px solid #C68A65; border-radius:6px; padding:14px 16px;">
+        <p style="margin:0; font-size:0.85rem; color:#666; line-height:1.6;">💡 <strong>Tip:</strong> If something doesn't look right or you have a question, reach out to the couple or their coordinator directly — don't make any changes on this page.</p>
+      </div>
+
+      <!-- Close -->
+      <button onclick="document.getElementById('guideModal').style.display='none'" style="
+        padding: 12px; background: #C68A65; color: white; border: none;
+        border-radius: 30px; font-size: 0.95rem; font-weight: 600;
+        cursor: pointer; transition: background 0.2s;
+        font-family: 'Inter', sans-serif;
+      " onmouseover="this.style.background='#b57753'" onmouseout="this.style.background='#C68A65'">Got it, thanks!</button>
+    </div>
+  </div>
+</div>
+
 <!-- Development Configuration (must load first) -->
 <script src="../../js/dev-config.js"></script>
 
